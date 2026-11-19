@@ -29,7 +29,7 @@ export default function LaunchTicker() {
           <i className="lt__dot" />
           <b>{s.full ? "Fully reserved" : `${s.left} of ${s.total}`}</b>
           <small>
-            <span className="lt__mo-full">{s.full ? `${s.month} launch spots` : `${s.month} spots left`}</span>
+            <span className="lt__mo-full">{s.full ? `${s.month} launch seats` : `${s.month} seats left`}</span>
             <span className="lt__mo-short">{s.full ? s.month.slice(0, 3) : "left"}</span>
           </small>
         </span>

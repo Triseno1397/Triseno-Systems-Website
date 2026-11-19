@@ -37,13 +37,13 @@ export default function ClaimBar({ left, total, month, seat }: { left: number; t
         <b>
           {left} of {total}
         </b>
-        <span>{month} spots left</span>
+        <span>{month} seats left</span>
       </p>
       <p className="dp-claim__time" aria-hidden="true">
         {t ? `Closes in ${t.d}d ${pad(t.h)}h ${pad(t.m)}m ${pad(t.s)}s` : ""}
       </p>
       <button type="button" className="dp-claim__go" tabIndex={show ? 0 : -1} onClick={goReserve}>
-        Reserve No. {seat} · {DEPOSIT_LABEL}
+        Take seat {seat} · {DEPOSIT_LABEL}
       </button>
     </div>
   );
