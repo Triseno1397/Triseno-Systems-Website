@@ -49,7 +49,7 @@ const EMPTY: Values = {
 type Errors = Partial<Record<LaunchField, string>>;
 type Status = "idle" | "sending" | "error";
 
-const HUE = "#d6b25e";
+const HUE = "#c3a3ff";
 
 /** Local date "YYYY-MM-DD" (the date input's min). */
 function todayLocal(): string {
@@ -85,6 +85,15 @@ export default function LaunchForm({ monthLabel, ready, nextMonth = false }: { m
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
   }, []);
+
+  // the monolith beside the form (Plaque.tsx) is engraved from these answers
+  useEffect(() => {
+    const timing =
+      v.timing === "date" ? (v.date ? `Live by ${v.date}` : "") : (TIMING.find((t) => t.key === v.timing)?.label ?? "");
+    window.dispatchEvent(
+      new CustomEvent("launch:answers", { detail: { businessName: v.businessName, business: v.business, timing } }),
+    );
+  }, [v.businessName, v.business, v.timing, v.date]);
 
   const set = useCallback(<K extends keyof Values>(key: K, value: Values[K]) => {
     setV((s) => ({ ...s, [key]: value }));
@@ -146,7 +155,7 @@ export default function LaunchForm({ monthLabel, ready, nextMonth = false }: { m
   const count = Object.values(errors).filter(Boolean).length;
 
   return (
-    <div className="cf-panel v-panel">
+    <div className="cf-panel lh-panel">
       <form
         ref={formRef}
         className="cf cf-form"

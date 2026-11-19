@@ -1,65 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { WarpLink } from "./WarpProvider";
 import { useLaunchSpots } from "@/lib/useLaunchSpots";
+import { useCountdown } from "@/lib/useCountdown";
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The launch vault plate: a small piece of brass hardware at the top of every
- * page. The open-spot count sits in a mechanical drum that rolls up to the
- * real number when the page arrives (and again every so often), a row of pins
- * shows the month (gold = locked, lit = open), and a foil key button opens
- * /launch. The count is real (lib/launch.ts). Transform and opacity only; one
- * still plate under reduced motion.
+ * The launch ticker: a strip of black glass at the top of every page with the
+ * live count of open launch spots, six small monoliths (dark = reserved, lit = open), a
+ * clock running down to the real end of the month, and a way in to
+ * /launch. The count is real (lib/launch.ts). Transform and opacity only.
  */
 export default function LaunchTicker() {
   const s = useLaunchSpots();
-  const [spin, setSpin] = useState(0);
-  useEffect(() => {
-    if (!s) return;
-    const id = window.setInterval(() => setSpin((n) => n + 1), 14000);
-    return () => window.clearInterval(id);
-  }, [s]);
+  const t = useCountdown();
   if (!s) return null;
 
   const booked = s.total - s.left;
-  const digits = Array.from({ length: s.total + 1 }, (_, i) => i);
   const label = s.full
-    ? `Launch vault: ${s.month} is fully booked. Join ${s.next} with a $100 deposit.`
-    : `Launch vault: ${s.left} of ${s.total} ${s.month} places open. Reserve one with a $100 deposit.`;
+    ? `${s.month} launch spots are fully reserved. Reserve a ${s.next} spot with a $100 deposit.`
+    : `${s.left} of ${s.total} ${s.month} launch spots are left. Reserve one with a $100 deposit.`;
 
   return (
-    <div className="vt-wrap">
-      <WarpLink href="/launch" aria-label={label} className="vt">
-        <span className="vt__plate" aria-hidden="true">
-          <small>Launch vault</small>
-          <b>
-            <span className="vt__mo-full">{s.month}</span>
-            <span className="vt__mo-short">{s.month.slice(0, 3)}</span>
-          </b>
+    <div className="lt-wrap">
+      <WarpLink href="/launch" aria-label={label} className="lt">
+        <span className="lt__count" aria-hidden="true">
+          <i className="lt__dot" />
+          <b>{s.full ? "Fully reserved" : `${s.left} of ${s.total}`}</b>
+          <small>
+            <span className="lt__mo-full">{s.full ? `${s.month} launch spots` : `${s.month} spots left`}</span>
+            <span className="lt__mo-short">{s.full ? s.month.slice(0, 3) : "left"}</span>
+          </small>
         </span>
-        <span className="vt__window" aria-hidden="true">
-          <span className="vt__digits">
-            <ol key={spin} className="vt__drum" style={{ ["--n" as string]: s.left }}>
-              {digits.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ol>
-          </span>
-          <span className="vt__of">{s.full ? "full" : `of ${s.total} open`}</span>
-          <span className="vt__pins">
-            {Array.from({ length: s.total }, (_, i) => (
-              <i key={i} data-on={i < booked ? "" : undefined} style={{ ["--i" as string]: i }} />
-            ))}
-          </span>
+        <span className="lt__marks" aria-hidden="true">
+          {Array.from({ length: s.total }, (_, i) => (
+            <i key={i} data-taken={i < booked ? "" : undefined} data-next={i === booked ? "" : undefined} style={{ ["--i" as string]: i }} />
+          ))}
         </span>
-        <span className="vt__key" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-            <circle cx="12" cy="8.6" r="4.4" />
-            <path d="M10.1 12.2h3.8l1.5 8.3H8.6z" />
-          </svg>
-          <span>{s.full ? "Join" : "Unlock"}</span>
-          <i className="vt__sheen" />
+        <span className="lt__clock" aria-hidden="true">
+          <small>{s.full ? `${s.next} opens in` : "Closes in"}</small>
+          <b>{t ? `${t.d}d ${pad(t.h)}:${pad(t.m)}:${pad(t.s)}` : "--d --:--:--"}</b>
+        </span>
+        <span className="lt__go" aria-hidden="true">
+          {s.full ? `Reserve ${s.next.slice(0, 3)}` : "Reserve yours"}
         </span>
       </WarpLink>
     </div>

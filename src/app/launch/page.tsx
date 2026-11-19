@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import TrisenoMark from "@/components/world/TrisenoMark";
 import LaunchForm from "@/components/launch/LaunchForm";
-import VaultHero from "@/components/launch/VaultHero";
+import Hall from "@/components/launch/Hall";
+import Plaque from "@/components/launch/Plaque";
+import Countdown from "@/components/launch/Countdown";
+import ClaimBar from "@/components/launch/ClaimBar";
 import { DEPOSIT_LABEL } from "@/components/launch/schema";
-import { launchSpots, monthKey, monthLabel, stripeReady } from "@/lib/launch";
+import { launchSpots, stripeReady } from "@/lib/launch";
+import { lastDayLabel } from "@/lib/launchClock";
 import { SITE } from "@/lib/seo";
 import "../contact.css";
 import "../launch.css";
@@ -37,7 +41,7 @@ const STEPS = [
   {
     n: "01",
     title: "Reserve",
-    body: `Answer three quick questions and place the ${DEPOSIT_LABEL} deposit. Your place is held from that moment.`,
+    body: `Answer three quick questions and place the ${DEPOSIT_LABEL} deposit. Your spot is held from that moment.`,
   },
   {
     n: "02",
@@ -53,28 +57,42 @@ const STEPS = [
 
 export default async function LaunchRoute() {
   const spots = await launchSpots();
+  const booked = spots.total - spots.left;
+  const seat = String(booked + 1).padStart(2, "0");
+  const closes = lastDayLabel();
 
   return (
-    <main className="vault">
-      <header className="vbar">
+    <main className="lh">
+      <div className="lh-plate" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/worlds/portal-mobile.webp" />
+          <img src="/worlds/portal-desktop.webp" alt="" fetchPriority="high" decoding="async" />
+        </picture>
+      </div>
+
+      <header className="lh-bar">
         <a href="/" aria-label="Triseno Systems, back to the site">
-          <TrisenoMark size={20} color="currentColor" />
-          <span>Triseno Systems</span>
+          <TrisenoMark size={18} color="currentColor" />
+          <span>
+            Triseno <em>/</em> Launch
+          </span>
         </a>
-        <span>The Launch Vault</span>
+        <span className="lh-bar__live">
+          <i className="dp-dot" aria-hidden="true" />
+          {spots.left} of {spots.total} left
+        </span>
       </header>
 
-      <VaultHero spots={spots} resetLabel={monthLabel(monthKey(1))} />
+      <Hall spots={spots} closes={closes} />
 
-      <section className="vs" aria-labelledby="vs-title">
-        <p id="vs-title" className="v-eyebrow">
-          <i aria-hidden="true" />
-          <span>Inside the vault</span>
-        </p>
-        <ol className="vs__list">
+      <section className="lh-steps" aria-labelledby="lh-steps-title">
+        <h2 id="lh-steps-title" className="lh-h2">
+          What your {DEPOSIT_LABEL} sets in motion
+        </h2>
+        <ol className="lh-steps__list">
           {STEPS.map((s) => (
             <li key={s.n}>
-              <span className="vs__n" aria-hidden="true">
+              <span className="lh-steps__n" aria-hidden="true">
                 {s.n}
               </span>
               <b>{s.title}</b>
@@ -84,22 +102,27 @@ export default async function LaunchRoute() {
         </ol>
       </section>
 
-      <section id="reserve" className="vr" aria-labelledby="reserve-title">
-        <div className="vr__intro">
-          <p className="v-eyebrow">
-            <i aria-hidden="true" />
-            <span>Your reservation</span>
+      <section id="reserve" className="lh-reserve" aria-labelledby="reserve-title">
+        <div className="lh-reserve__side">
+          <p className="lh-eyebrow">
+            <i className="dp-dot" aria-hidden="true" />
+            <span>No. {seat} is open right now</span>
           </p>
-          <h2 id="reserve-title" className="vr__title">
-            <span>Claim a</span>
-            <em>{spots.label}</em>
-            <span>place</span>
+          <h2 id="reserve-title" className="lh-h2">
+            Put your name on it.
           </h2>
-          <p className="vr__sub">
-            Three quick questions, then the {DEPOSIT_LABEL} deposit. It holds your place, puts your custom preview into
-            production and goes toward your site. If the preview isn&apos;t right for you, you get it back in full.
+          <p className="lh-reserve__sub">
+            Three quick questions and your details, then the {DEPOSIT_LABEL} deposit. Your spot is held the moment it goes through. It goes toward
+            your site, and if the preview isn&apos;t right for you, it comes back in full.
           </p>
-          <p className="vr__direct">
+          <Plaque seat={seat} month={spots.label} />
+          <div className="lh-reserve__clock">
+            <p className="lh-label">
+              {spots.left} of {spots.total} left · closes in
+            </p>
+            <Countdown compact />
+          </div>
+          <p className="lh-reserve__direct">
             Questions first? Call or text <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a>
           </p>
         </div>
@@ -107,10 +130,12 @@ export default async function LaunchRoute() {
         <LaunchForm monthLabel={spots.label} ready={stripeReady()} nextMonth={Boolean(spots.fullMonth)} />
       </section>
 
-      <footer className="vfoot">
+      <footer className="lh-foot">
         <span>Triseno Systems</span>
         <a href="/">Back to the site</a>
       </footer>
+
+      <ClaimBar left={spots.left} total={spots.total} month={spots.label} seat={seat} />
     </main>
   );
 }
