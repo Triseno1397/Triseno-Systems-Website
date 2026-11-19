@@ -248,7 +248,7 @@ export default function LaunchForm({ monthLabel, ready, nextMonth = false }: { m
           <FieldError id="lf-e-business" message={errors.business} />
           <div className="cf-sub">
             <label htmlFor="lf-sells" className="cf-label">
-              In a sentence or two, what do you sell?
+              In a sentence or two, what do you do?
             </label>
             <textarea
               id="lf-sells"
@@ -258,7 +258,7 @@ export default function LaunchForm({ monthLabel, ready, nextMonth = false }: { m
               maxLength={400}
               value={v.sells}
               onChange={(e) => set("sells", e.target.value)}
-              placeholder="360 booths and print packages for weddings and quinceañeras across the Valley..."
+              placeholder="What you offer, who it's for, and where you work..."
               aria-invalid={errors.sells ? true : undefined}
               data-lenis-prevent=""
             />

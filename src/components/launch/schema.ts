@@ -19,21 +19,21 @@ export const TIMING = [
 export type TimingKey = (typeof TIMING)[number]["key"];
 
 export const BUSINESS = [
-  "Photo booth",
-  "Balloons & decor",
-  "Party rentals",
-  "Florist",
-  "Event planner",
-  "DJ / entertainment",
-  "Food & drinks",
+  "Events & entertainment",
+  "Health, beauty & wellness",
+  "Food & drink",
+  "Shops & retail",
+  "Home & trade services",
+  "Professional services",
+  "Creative & media",
   "Something else",
 ] as const;
 
 export const ACTIONS = [
   "Request a quote or book",
-  "See my packages",
-  "Browse my gallery",
-  "Pay a deposit online",
+  "See my services or prices",
+  "Browse my work",
+  "Pay or buy online",
   "Call, text or DM me fast",
 ] as const;
 
