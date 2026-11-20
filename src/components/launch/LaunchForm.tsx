@@ -49,7 +49,7 @@ const EMPTY: Values = {
 type Errors = Partial<Record<LaunchField, string>>;
 type Status = "idle" | "sending" | "error";
 
-const HUE = "#c3a3ff";
+const HUE = "var(--v-lit)";
 
 /** Local date "YYYY-MM-DD" (the date input's min). */
 function todayLocal(): string {

@@ -304,6 +304,7 @@ export default function Hall({ spots, closes }: { spots: Spots; closes: string }
                       <div className="lh-seat__card">
                         <span className="lh-seat__no">No. {pad(i + 1)}</span>
                         <div className="lh-seat__art">
+                          <span className="lh-seat__photo" aria-hidden="true" />
                           <Chair />
                           <TrisenoMark className="lh-seat__mark" variant={state === "taken" ? "solid" : "line"} />
                         </div>

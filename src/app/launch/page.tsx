@@ -5,6 +5,7 @@ import Hall from "@/components/launch/Hall";
 import Plaque from "@/components/launch/Plaque";
 import Countdown from "@/components/launch/Countdown";
 import ClaimBar from "@/components/launch/ClaimBar";
+import ToneBar from "@/components/launch/ToneBar";
 import { DEPOSIT_LABEL } from "@/components/launch/schema";
 import { launchSpots, stripeReady } from "@/lib/launch";
 import { lastDayLabel } from "@/lib/launchClock";
@@ -62,7 +63,7 @@ export default async function LaunchRoute() {
   const closes = lastDayLabel();
 
   return (
-    <main className="lh">
+    <main className="lh" data-tone="violet" data-seat="crystal">
       <div className="lh-plate" aria-hidden="true">
         <picture>
           <source media="(max-width: 767px)" srcSet="/worlds/portal-mobile.webp" />
@@ -136,6 +137,7 @@ export default async function LaunchRoute() {
       </footer>
 
       <ClaimBar left={spots.left} total={spots.total} month={spots.label} seat={seat} />
+      <ToneBar />
     </main>
   );
 }
