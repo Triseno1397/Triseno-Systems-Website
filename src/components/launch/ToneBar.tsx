@@ -16,19 +16,19 @@ const TONES = [
   { key: "emerald", label: "Emerald", sw: "#3fbf8f" },
 ] as const;
 const SEATS = [
+  { key: "orbit", label: "Orbit thrones, six versions" },
   { key: "obsidian", label: "Obsidian throne" },
   { key: "aero", label: "Aero throne" },
-  { key: "orbit", label: "Orbit throne" },
   { key: "crystal", label: "Crystal throne" },
   { key: "petal", label: "Petal throne" },
   { key: "ring", label: "Halo ring throne" },
   { key: "line", label: "Line drawing" },
 ] as const;
-const KEY = "triseno-launch-look";
+const KEY = "triseno-launch-look-2";
 
 export default function ToneBar() {
   const [tone, setTone] = useState<string>("silver");
-  const [seat, setSeat] = useState<string>("obsidian");
+  const [seat, setSeat] = useState<string>("orbit");
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);

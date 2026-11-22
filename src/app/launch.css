@@ -363,6 +363,12 @@
 .lh[data-seat="obsidian"] { --seat-img: url("/launch/seat-obsidian.webp"); }
 .lh[data-seat="aero"] { --seat-img: url("/launch/seat-aero.webp"); }
 .lh[data-seat="orbit"] { --seat-img: url("/launch/seat-orbit.webp"); }
+/* orbit is a set: one ring throne per seat, each built from different parts */
+.lh[data-seat="orbit"] .lh-seat:nth-child(2) { --seat-img: url("/launch/seat-orbit-2.webp"); }
+.lh[data-seat="orbit"] .lh-seat:nth-child(3) { --seat-img: url("/launch/seat-orbit-3.webp"); }
+.lh[data-seat="orbit"] .lh-seat:nth-child(4) { --seat-img: url("/launch/seat-orbit-4.webp"); }
+.lh[data-seat="orbit"] .lh-seat:nth-child(5) { --seat-img: url("/launch/seat-orbit-5.webp"); }
+.lh[data-seat="orbit"] .lh-seat:nth-child(6) { --seat-img: url("/launch/seat-orbit-6.webp"); }
 .lh-seat__photo {
   position: absolute; inset: 0; display: none; mix-blend-mode: screen; transition: filter 700ms ease;
   /* the renders sit on black: feather the edges so no box shows inside the 3D wheel */
