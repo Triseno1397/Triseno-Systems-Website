@@ -360,6 +360,9 @@
 .lh[data-seat="crystal"] { --seat-img: url("/launch/seat-crystal.webp"); }
 .lh[data-seat="petal"] { --seat-img: url("/launch/seat-petal.webp"); }
 .lh[data-seat="ring"] { --seat-img: url("/launch/seat-ring.webp"); }
+.lh[data-seat="obsidian"] { --seat-img: url("/launch/seat-obsidian.webp"); }
+.lh[data-seat="aero"] { --seat-img: url("/launch/seat-aero.webp"); }
+.lh[data-seat="orbit"] { --seat-img: url("/launch/seat-orbit.webp"); }
 .lh-seat__photo {
   position: absolute; inset: 0; display: none; mix-blend-mode: screen; transition: filter 700ms ease;
   /* the renders sit on black: feather the edges so no box shows inside the 3D wheel */

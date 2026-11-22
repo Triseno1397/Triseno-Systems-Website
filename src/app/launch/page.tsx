@@ -63,7 +63,7 @@ export default async function LaunchRoute() {
   const closes = lastDayLabel();
 
   return (
-    <main className="lh" data-tone="violet" data-seat="crystal">
+    <main className="lh" data-tone="silver" data-seat="obsidian">
       <div className="lh-plate" aria-hidden="true">
         <picture>
           <source media="(max-width: 767px)" srcSet="/worlds/portal-mobile.webp" />
