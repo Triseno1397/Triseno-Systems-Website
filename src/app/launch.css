@@ -342,26 +342,10 @@
   .dp-claim, .lh-seat__card, .lh-turn, .lh-btn { transition: none; }
 }
 
-/* ── colour tones (preview switcher, ToneBar.tsx) ─────────────────────── */
+/* ── colour tone: silver (locked 2026-11-29) ───────────────────────────────────────────── */
 .lh[data-tone="silver"] { --v: #b9c0cc; --v-lit: #eef1f6; --v-rgb: 200, 208, 222; --l-rgb: 238, 241, 246; --v-deep: #1b1d22; }
-.lh[data-tone="champagne"] { --v: #c9a46a; --v-lit: #f1dcb2; --v-rgb: 214, 176, 112; --l-rgb: 241, 220, 178; --v-deep: #2a2115; }
-.lh[data-tone="rose"] { --v: #e48aa4; --v-lit: #f7c9d6; --v-rgb: 232, 140, 166; --l-rgb: 247, 201, 214; --v-deep: #2d1820; }
-.lh[data-tone="ocean"] { --v: #4fa8de; --v-lit: #b2def6; --v-rgb: 80, 168, 222; --l-rgb: 178, 222, 246; --v-deep: #10222d; }
-.lh[data-tone="emerald"] { --v: #3fbf8f; --v-lit: #b4ecd6; --v-rgb: 63, 191, 143; --l-rgb: 180, 236, 214; --v-deep: #10261e; }
-.lh-tones {
-  position: fixed; z-index: 60; right: 14px; top: 50%; transform: translate3d(0, -50%, 0); display: grid; gap: 8px; padding: 8px;
-  background: rgba(6, 6, 6, 0.78); border: 1px solid rgba(255, 255, 255, 0.24); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.lh-tones button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: var(--sw); cursor: pointer; }
-.lh-tones button[aria-pressed="true"] { outline: 1px solid #fff; outline-offset: 3px; }
-@media (max-width: 699px) { .lh-tones { top: auto; bottom: 84px; right: 10px; transform: none; } }
 
-/* seat art: rendered glass-and-light thrones (public/launch/seat-*.webp), picked by data-seat */
-.lh[data-seat="crystal"] { --seat-img: url("/launch/seat-crystal.webp"); }
-.lh[data-seat="petal"] { --seat-img: url("/launch/seat-petal.webp"); }
-.lh[data-seat="ring"] { --seat-img: url("/launch/seat-ring.webp"); }
-.lh[data-seat="obsidian"] { --seat-img: url("/launch/seat-obsidian.webp"); }
-.lh[data-seat="aero"] { --seat-img: url("/launch/seat-aero.webp"); }
+/* seat art: six Orbit thrones (public/launch/seat-orbit*.webp), one per seat */
 .lh[data-seat="orbit"] { --seat-img: url("/launch/seat-orbit.webp"); }
 /* orbit is a set: one ring throne per seat, each built from different parts */
 .lh[data-seat="orbit"] .lh-seat:nth-child(2) { --seat-img: url("/launch/seat-orbit-2.webp"); }
@@ -389,8 +373,3 @@
 .lh-seat[data-state="open"] .lh-seat__photo { filter: brightness(0.82); }
 .lh-seat[data-state="open"] .lh-seat__photo::after { opacity: 0.35; }
 .lh-seat[data-state="next"] .lh-seat__photo { filter: brightness(1.12) drop-shadow(0 0 26px rgba(var(--v-rgb), 0.75)); }
-.lh-tones__row { display: grid; gap: 8px; }
-.lh-tones__row + .lh-tones__row { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-.lh-tones button.lh-tones__seat { width: 22px; height: 22px; border-radius: 0; background: #111 var(--seat) 50% 70% / cover no-repeat; }
-.lh-tones button.lh-tones__seat[data-line] { background: #111; color: #fff; font: 9px/1 var(--font-geist-mono), monospace; }
-@media (max-width: 699px) { .lh-tones { grid-auto-flow: column; } .lh-tones__row { grid-auto-flow: column; } .lh-tones__row + .lh-tones__row { padding: 0 0 0 8px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.2); } }

@@ -1541,9 +1541,9 @@ html[data-portal-capture] .lt-wrap { display: none; }
 .lt:focus-visible { outline: 1px solid #ffffff; outline-offset: 4px; }
 
 .lt__count { display: inline-flex; align-items: center; gap: 11px; }
-.lt__dot { position: relative; display: block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #c3a3ff; }
+.lt__dot { position: relative; display: block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #eef1f6; }
 .lt__dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #c3a3ff;
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #eef1f6;
   animation: lt-ping 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
 }
 @keyframes lt-ping { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(3.6); } }
@@ -1560,7 +1560,7 @@ html[data-portal-capture] .lt-wrap { display: none; }
   animation: lt-mark 600ms var(--ease-expo) calc(1300ms + var(--i) * 80ms) both;
 }
 .lt__marks i[data-taken] { background: rgba(255, 255, 255, 0.22); }
-.lt__marks i[data-next] { height: 22px; background: #c3a3ff; box-shadow: 0 0 12px rgba(157, 92, 255, 0.95); }
+.lt__marks i[data-next] { height: 22px; background: #eef1f6; box-shadow: 0 0 12px rgba(200, 208, 222, 0.95); }
 @keyframes lt-mark { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
 
 .lt__clock { display: grid; gap: 5px; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, 0.22); }
